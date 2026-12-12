@@ -1,6 +1,7 @@
 package com.robotgolem;
 
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
@@ -15,7 +16,7 @@ public class RobotGolemEntity extends IronGolem {
 
     public static AttributeSupplier.Builder createRobotAttributes() {
         return IronGolem.createAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0) // 100 = 50 tam kalp
+                .add(Attributes.MAX_HEALTH, 100.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3);
     }
 
@@ -25,9 +26,8 @@ public class RobotGolemEntity extends IronGolem {
         this.targetSelector.addGoal(3, new NearestAttackableTargetGoal<>(this, Creeper.class, true));
     }
 
-    // Demir golem creeper'a saldirmaz, robot golem saldirir
     @Override
-    public boolean canAttackType(EntityType<?> type) {
-        return true;
+    public boolean canAttack(LivingEntity target) {
+        return target instanceof Creeper || super.canAttack(target);
     }
 }
