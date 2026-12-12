@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "robotgolem",
+  "version": "1.0.0",
+  "name": "Robot Golem",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.robotgolem.RobotGolemMod"],
+    "client": ["com.robotgolem.RobotGolemClient"]
+  },
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}
